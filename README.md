@@ -1,6 +1,4 @@
-## Moonlay Simple Task Management App
-
-A simple task management application for the **Technical Test – Front-End & Back-End Developer Intern**.
+## Simple Task Management App (Daniel Haganta Ginting)
 
 - **Frontend**: React (Vite) – `moonlay_frontend`
 - **Backend**: Go (Gin) – `moonlay_backend`
@@ -12,9 +10,8 @@ A simple task management application for the **Technical Test – Front-End & Ba
 
 1. Pastikan PostgreSQL berjalan dan sudah ada database:
 
-   ```sql
-   CREATE DATABASE moonlay_test;
-   ```
+    CREATE DATABASE moonlay_test;
+   
 
 2. (Opsional) Set environment variable kalau ingin override default:
 
@@ -185,40 +182,6 @@ Konfigurasi environment untuk Google AI:
 - `GOOGLE_MODEL` – opsional, default: `gemini-1.5-flash`.
 
 Frontend menampilkan panel **AI Chatbot (Gemini)** melayang yang bisa dibuka lewat tombol bulat “AI” di pojok kanan bawah. User dapat mengetik pertanyaan terkait task (status, deadline, assignee, dll), lalu jawaban AI akan muncul di panel tersebut.
-
-#### 6.1 Cara Kerja Chatbot (Alur Lengkap)
-
-1. User login ke aplikasi dan mendapatkan JWT.
-2. Di halaman Task Manager, user menekan tombol bulat **"AI"** di kanan bawah.
-3. Frontend membuka panel chat dan mengirim request `POST /api/chat` dengan body `{ "question": "..." }` dan header `Authorization: Bearer <jwt>`.
-4. Backend
-
-- Mengambil semua data task dari PostgreSQL (termasuk informasi assignee).
-- Menyusun konteks dan pertanyaan, lalu (secara desain) bisa dikirim ke model Gemini melalui Google Generative Language API, atau dijawab dengan logika lokal berdasarkan data task.
-- Menghasilkan jawaban dalam bentuk teks ringkas.
-
-5. Backend mengembalikan response JSON `{ "answer": "..." }` ke frontend.
-6. Frontend menampilkan teks jawaban tersebut di panel chat.
-
-#### 6.2 Cara Menjalankan Chatbot
-
-1. **Siapkan environment backend**
-
-- Pastikan langkah di bagian **1. Menjalankan Backend** sudah dilakukan (database berjalan, backend `go run ./cmd/server`).
-- Set environment berikut bila ingin mengaktifkan integrasi ke Google AI Studio:
-  - `GOOGLE_API_KEY` → API key dari Google AI Studio.
-  - `GOOGLE_MODEL` → opsional, misalnya `gemini-1.5-flash`.
-
-2. **Jalankan frontend** (lihat bagian **2. Menjalankan Frontend**), lalu buka `http://localhost:5173`.
-3. Login menggunakan akun demo atau akun lain yang sudah diregistrasi.
-4. Setelah masuk ke halaman Task Manager, klik tombol **"AI"** di pojok kanan bawah.
-5. Ketik pertanyaan, misalnya:
-
-- `Tampilkan semua task yang belum selesai`
-- `Task apa yang deadlinenya hari ini?`
-- `Siapa assignee dari task mengerjakan ERD?`
-
-6. Tekan tombol **"Tanyakan ke AI"** dan tunggu jawaban muncul di kotak jawaban.
 
 ---
 
